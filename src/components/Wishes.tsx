@@ -58,9 +58,7 @@ export default function Wishes() {
               >
                 Send another
               </button>
-              {import.meta.env.DEV && !import.meta.env.VITE_FORM_ENDPOINT && (
-                <p className="muted small">Dev mode: saved to this browser only. Set VITE_FORM_ENDPOINT to collect real wishes.</p>
-              )}
+            
             </div>
           ) : (
             <form onSubmit={onSubmit} className="form wishes__fields">
