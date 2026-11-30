@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
-import Marquee from "./components/Marquee";
+import Intro from "./components/Intro";
 import Story from "./components/Story";
 import Gallery from "./components/Gallery";
 import Schedule from "./components/Schedule";
 import Rsvp from "./components/Rsvp";
-import Wishes from "./components/Wishes";
+import AsoEbi from "./components/AsoEbi";
 import Gifting from "./components/Gifting";
 import Faq from "./components/Faq";
 import Footer from "./components/Footer";
@@ -27,7 +27,7 @@ export default function App() {
             io.unobserve(e.target);
           }
         }),
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -38,12 +38,12 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <Marquee />
+        <Intro />
         <Story />
         <Gallery />
         <Schedule />
         <Rsvp />
-        <Wishes />
+        <AsoEbi />
         <Gifting />
         <Faq />
       </main>

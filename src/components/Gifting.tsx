@@ -18,34 +18,29 @@ export default function Gifting() {
   return (
     <section className="section section--dark" id="gifting">
       <div className="container gifting">
-        <div className="gifting__photo shape-pill reveal">
-          <img src="/photos/p16-glasses.jpg" alt="Gbenga and Pelumi smiling" loading="lazy" />
-        </div>
-
-        <div className="gifting__body reveal">
+        <div className="gifting__intro reveal">
           <p className="eyebrow eyebrow--light">Gifting</p>
           <h2>
             With <em>gratitude</em>
           </h2>
-          <p className="lead-light">{gifting.message}</p>
-
-          <div className="bank">
-            <p className="bank__label">Bank transfer</p>
-            <p className="bank__name">{bank.bankName}</p>
-            <p className="bank__acct">{bank.accountName}</p>
-            <div className="bank__row">
-              <span className="bank__num">{bank.accountNumber}</span>
-              <button className="btn btn--small btn--outline-light" onClick={copy}>
-                {copied ? "Copied ✓" : "Copy"}
-              </button>
-            </div>
-          </div>
-
+          <p className="section__lead">{gifting.message}</p>
           {gifting.registryUrl && (
             <a className="btn btn--light" href={gifting.registryUrl} target="_blank" rel="noreferrer">
               {gifting.registryLabel}
             </a>
           )}
+        </div>
+
+        <div className="bank reveal">
+          <p className="bank__label">Bank transfer</p>
+          <p className="bank__name">{bank.bankName}</p>
+          <p className="bank__acct">{bank.accountName}</p>
+          <div className="bank__row">
+            <span className="bank__num">{bank.accountNumber}</span>
+            <button className="btn btn--line-light btn--small" onClick={copy}>
+              {copied ? "Copied ✓" : "Copy number"}
+            </button>
+          </div>
         </div>
       </div>
     </section>

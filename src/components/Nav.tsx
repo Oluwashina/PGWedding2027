@@ -6,6 +6,7 @@ const links = [
   { id: "gallery", label: "Gallery" },
   { id: "details", label: "Details" },
   { id: "rsvp", label: "RSVP" },
+  { id: "asoebi", label: "Aso Ebi" },
   { id: "gifting", label: "Gifts" },
   { id: "faq", label: "FAQ" },
 ];
@@ -50,11 +51,13 @@ export default function Nav() {
         </a>
 
         <nav className="nav__links" aria-label="Primary">
-          {links.map((l) => (
+          {links
+            .filter((l) => l.id !== "rsvp")
+            .map((l) => (
             <a key={l.id} href={`#${l.id}`} className={active === l.id ? "is-active" : ""}>
               {l.label}
             </a>
-          ))}
+            ))}
         </nav>
 
         <a href="#rsvp" className="nav__cta">
@@ -73,12 +76,29 @@ export default function Nav() {
       </div>
 
       <div className="nav__sheet" aria-hidden={!open}>
-        {links.map((l, i) => (
-          <a key={l.id} href={`#${l.id}`} onClick={() => setOpen(false)} style={{ transitionDelay: `${i * 45}ms` }}>
-            {l.label}
+        <nav className="nav__sheet-links" aria-label="Mobile">
+          {links
+            .filter((l) => l.id !== "rsvp")
+            .map((l, i) => (
+              <a
+                key={l.id}
+                href={`#${l.id}`}
+                className={active === l.id ? "is-active" : ""}
+                onClick={() => setOpen(false)}
+                style={{ transitionDelay: open ? `${80 + i * 45}ms` : "0ms" }}
+                tabIndex={open ? 0 : -1}
+              >
+                <span>0{i + 1}</span>
+                {l.label}
+              </a>
+            ))}
+        </nav>
+        <div className="nav__sheet-foot">
+          <a href="#rsvp" className="btn btn--solid" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
+            RSVP
           </a>
-        ))}
-        <p className="nav__sheet-tag">{wedding.hashtag}</p>
+          <p className="nav__sheet-tag">{wedding.hashtag}</p>
+        </div>
       </div>
     </header>
   );

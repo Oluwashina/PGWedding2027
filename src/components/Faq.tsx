@@ -3,7 +3,7 @@ import { faqs } from "../content";
 export default function Faq() {
   return (
     <section className="section" id="faq">
-      <div className="container container--narrow">
+      <div className="container faqwrap">
         <header className="section__head reveal">
           <p className="eyebrow">Questions</p>
           <h2>

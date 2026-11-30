@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { gallery } from "../content";
 
+const PREVIEW = 8;
+
 export default function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
+  const [all, setAll] = useState(false);
+  const shown = all ? gallery : gallery.slice(0, PREVIEW);
   const touchX = useRef<number | null>(null);
 
   const go = useCallback((dir: 1 | -1) => {
@@ -25,22 +29,23 @@ export default function Gallery() {
   }, [open, go]);
 
   return (
-    <section className="section section--linen" id="gallery">
+    <section className="section section--tint" id="gallery">
       <div className="container">
-        <header className="section__head reveal">
-          <p className="eyebrow">The gallery</p>
-          <h2>
-            Moments we <em>love</em>
-          </h2>
-          <p className="section__lead">A few frames from our pre-wedding shoot. Tap any photo to view it larger.</p>
+        <header className="section__head section__head--split reveal">
+          <div>
+            <p className="eyebrow">Gallery</p>
+            <h2>
+              Moments we <em>love</em>
+            </h2>
+          </div>
+          <p className="section__lead">From our pre-wedding shoot. Tap any photo to view it larger.</p>
         </header>
 
-        <div className="masonry">
-          {gallery.map((ph, idx) => (
+        <div className="grid">
+          {shown.map((ph, idx) => (
             <button
-              key={ph.src + idx}
-              className="masonry__item reveal"
-              style={{ aspectRatio: ph.ratio ?? "2/3" }}
+              key={ph.src}
+              className={`grid__item ${idx >= PREVIEW ? "grid__item--new" : ""}`}
               onClick={() => setOpen(idx)}
               aria-label={`Open photo ${idx + 1} of ${gallery.length}`}
             >
@@ -48,6 +53,14 @@ export default function Gallery() {
             </button>
           ))}
         </div>
+
+        {gallery.length > PREVIEW && (
+          <div className="center">
+            <button className="btn btn--line" onClick={() => setAll((v) => !v)}>
+              {all ? "Show fewer" : `View all ${gallery.length} photos`}
+            </button>
+          </div>
+        )}
       </div>
 
       {open !== null && (

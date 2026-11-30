@@ -7,22 +7,21 @@ export default function Story() {
         <header className="section__head reveal">
           <p className="eyebrow">Our story</p>
           <h2>
-            Two people, <em>one</em> beautiful beginning
+            Two people, <em>one</em> beginning
           </h2>
         </header>
 
         <div className="story">
           {story.map((s, idx) => (
-            <article key={s.title} className={`story__row ${idx % 2 ? "story__row--flip" : ""}`}>
-              <div className={`story__photo reveal ${idx % 2 ? "shape-pill" : "shape-arch"}`}>
+            <article key={s.title} className="story__item reveal" style={{ transitionDelay: `${idx * 90}ms` }}>
+              <div className="story__photo">
                 <img src={s.photo.src} alt={s.photo.alt} loading="lazy" decoding="async" />
               </div>
-              <div className="story__text reveal">
-                <span className="story__num">0{idx + 1}</span>
-                <p className="eyebrow">{s.label}</p>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
+              <p className="story__label">
+                <span>0{idx + 1}</span> {s.label}
+              </p>
+              <h3>{s.title}</h3>
+              <p className="story__text">{s.text}</p>
             </article>
           ))}
         </div>

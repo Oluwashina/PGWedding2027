@@ -3,9 +3,10 @@ import { events } from "../content";
 import { submitForm } from "../lib/utils";
 
 type Status = "idle" | "sending" | "done" | "error";
+type Choice = "yes" | "no" | null;
 
 export default function Rsvp() {
-  const [attending, setAttending] = useState<"yes" | "no">("yes");
+  const [choice, setChoice] = useState<Choice>(null);
   const [picked, setPicked] = useState<string[]>(events.map((e) => e.id));
   const [status, setStatus] = useState<Status>("idle");
 
@@ -21,9 +22,9 @@ export default function Rsvp() {
         name: fd.get("name"),
         email: fd.get("email"),
         phone: fd.get("phone"),
-        attending,
-        guests: attending === "yes" ? Number(fd.get("guests") || 1) : 0,
-        events: attending === "yes" ? picked : [],
+        attending: "yes",
+        guests: Number(fd.get("guests") || 1),
+        events: picked,
         notes: fd.get("notes"),
       });
       setStatus("done");
@@ -33,7 +34,7 @@ export default function Rsvp() {
   }
 
   return (
-    <section className="section section--linen" id="rsvp">
+    <section className="section section--tint" id="rsvp">
       <div className="container rsvp">
         <div className="rsvp__intro reveal">
           <p className="eyebrow">RSVP</p>
@@ -43,71 +44,84 @@ export default function Rsvp() {
           <p className="section__lead">
             Kindly let us know whether you can make it. Your response helps us plan every detail with love.
           </p>
-          <div className="rsvp__photo shape-arch">
+          <div className="rsvp__photo">
             <img src="/photos/p11-portrait-b.jpg" alt="Pelumi and Gbenga smiling together" loading="lazy" />
           </div>
         </div>
 
-        <div className="card reveal">
+        <div className="panel reveal">
           {status === "done" ? (
-            <div className="success">
-              <span className="success__mark">✓</span>
-              <h3>{attending === "yes" ? "We can't wait to celebrate with you!" : "Thank you for letting us know"}</h3>
-              <p>
-                {attending === "yes"
-                  ? "Your RSVP has been received. More details will follow soon."
-                  : "You'll be missed. We'd still love a wish from you below."}
-              </p>
+            <div className="notice">
+              <span className="notice__mark">✓</span>
+              <h3>We can't wait to celebrate with you!</h3>
+              <p>Your RSVP has been received. More details will follow soon.</p>
               {import.meta.env.DEV && !import.meta.env.VITE_FORM_ENDPOINT && (
                 <p className="muted small">Dev mode: saved to this browser only. Set VITE_FORM_ENDPOINT to collect real responses.</p>
               )}
             </div>
           ) : (
-            <form onSubmit={onSubmit} className="form">
-              <div className="segmented" role="radiogroup" aria-label="Attendance">
+            <>
+              <div className="choice" role="radiogroup" aria-label="Will you attend?">
                 <button
                   type="button"
                   role="radio"
-                  aria-checked={attending === "yes"}
-                  className={attending === "yes" ? "is-on" : ""}
-                  onClick={() => setAttending("yes")}
+                  aria-checked={choice === "yes"}
+                  className={choice === "yes" ? "is-on" : ""}
+                  onClick={() => setChoice("yes")}
                 >
-                  Joyfully accept
+                  <strong>Joyfully accept</strong>
+                  <span>I'll be there</span>
                 </button>
                 <button
                   type="button"
                   role="radio"
-                  aria-checked={attending === "no"}
-                  className={attending === "no" ? "is-on" : ""}
-                  onClick={() => setAttending("no")}
+                  aria-checked={choice === "no"}
+                  className={choice === "no" ? "is-on" : ""}
+                  onClick={() => setChoice("no")}
                 >
-                  Regretfully decline
+                  <strong>Regretfully decline</strong>
+                  <span>I can't make it</span>
                 </button>
               </div>
 
-              <label className="field">
-                <span>Full name</span>
-                <input name="name" required autoComplete="name" placeholder="Your name" />
-              </label>
+              {choice === null && <p className="muted small panel__hint">Choose one to continue.</p>}
 
-              <div className="field-row">
-                <label className="field">
-                  <span>Email</span>
-                  <input name="email" type="email" required autoComplete="email" placeholder="you@email.com" />
-                </label>
-                <label className="field">
-                  <span>Phone / WhatsApp</span>
-                  <input name="phone" type="tel" autoComplete="tel" placeholder="+234 …" />
-                </label>
-              </div>
+              {choice === "no" && (
+                <div className="notice notice--soft">
+                  <h3>Thank you for letting us know</h3>
+                  <p>
+                    You'll be missed, and we're grateful for your love. There's nothing more you need to do.
+                  </p>
+                  <button type="button" className="link" onClick={() => setChoice("yes")}>
+                    Changed your mind? Accept instead
+                  </button>
+                </div>
+              )}
 
-              {attending === "yes" && (
-                <>
+              {choice === "yes" && (
+                <form onSubmit={onSubmit} className="form">
+                  <label className="field">
+                    <span>Full name</span>
+                    <input name="name" required autoComplete="name" placeholder="Your name" />
+                  </label>
+
+                  <div className="field-row">
+                    <label className="field">
+                      <span>Email</span>
+                      <input name="email" type="email" required autoComplete="email" placeholder="you@email.com" />
+                    </label>
+                    <label className="field">
+                      <span>Phone / WhatsApp</span>
+                      <input name="phone" type="tel" autoComplete="tel" placeholder="+234 …" />
+                    </label>
+                  </div>
+
                   <label className="field field--narrow">
                     <span>Number of guests (including you)</span>
                     <input name="guests" type="number" min={1} max={10} defaultValue={1} />
                   </label>
 
+                  {events.length > 1 && (
                   <fieldset className="field">
                     <legend>Events you'll attend</legend>
                     <div className="chips">
@@ -115,7 +129,7 @@ export default function Rsvp() {
                         <button
                           type="button"
                           key={ev.id}
-                          className={`chip-btn ${picked.includes(ev.id) ? "is-on" : ""}`}
+                          className={`chip ${picked.includes(ev.id) ? "is-on" : ""}`}
                           aria-pressed={picked.includes(ev.id)}
                           onClick={() => toggle(ev.id)}
                         >
@@ -124,19 +138,20 @@ export default function Rsvp() {
                       ))}
                     </div>
                   </fieldset>
-                </>
+                  )}
+
+                  <label className="field">
+                    <span>Anything we should know? (optional)</span>
+                    <textarea name="notes" rows={3} placeholder="Dietary needs, travel plans, a note for us…" />
+                  </label>
+
+                  <button className="btn btn--solid btn--block" disabled={status === "sending" || picked.length === 0}>
+                    {status === "sending" ? "Sending…" : "Send RSVP"}
+                  </button>
+                  {status === "error" && <p className="form__error">Something went wrong — please try again.</p>}
+                </form>
               )}
-
-              <label className="field">
-                <span>Anything we should know? (optional)</span>
-                <textarea name="notes" rows={3} placeholder="Dietary needs, travel plans, a note for us…" />
-              </label>
-
-              <button className="btn btn--dark btn--block" disabled={status === "sending"}>
-                {status === "sending" ? "Sending…" : "Send RSVP"}
-              </button>
-              {status === "error" && <p className="form__error">Something went wrong — please try again.</p>}
-            </form>
+            </>
           )}
         </div>
       </div>
