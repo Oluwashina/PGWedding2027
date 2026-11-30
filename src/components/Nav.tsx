@@ -8,6 +8,7 @@ const links = [
   { id: "rsvp", label: "RSVP" },
   { id: "asoebi", label: "Aso Ebi" },
   { id: "gifting", label: "Gifts" },
+  { id: "wishes", label: "Wishes" },
   { id: "faq", label: "FAQ" },
 ];
 

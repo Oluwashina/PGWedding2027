@@ -156,17 +156,71 @@ export const asoEbi = {
   ],
 };
 
-/** Bank details / registry. */
+/**
+ * Gifting = a small gift list + a cash option, so every guest is covered.
+ *
+ * TODO: replace the placeholder `items` with what you actually want.
+ * - `image` path to a photo in /public/gifts (4:3 or square crops best). Swap in a product photo any time.
+ * - `price` shown on the card, e.g. "₦85,000" or "From ₦60,000". These are PLACEHOLDER amounts.
+ * - `url`   (optional) link to the exact product / store page. A "View gift" button appears when set.
+ * - Remove an item to remove its card. Leave `items` empty to show only the cash option.
+ */
+export type GiftItem = {
+  id: string;
+  title: string;
+  note: string;
+  price?: string;
+  image?: string;
+  url?: string;
+};
+
 export const gifting = {
   message:
-    "Your presence is the greatest gift. If you'd still like to bless our next chapter, here are a few ways to do it.",
+    "Your presence is the greatest gift. If you'd still like to bless our next chapter, you can pick something from our list or send a cash gift. Whatever you choose, we're grateful.",
+
+  itemsTitle: "Gift ideas",
+  items: [
+    {
+      id: "kitchen",
+      title: "Kitchen & dining",
+      note: "Dinnerware, glasses and cutlery for hosting the people we love.",
+      price: "From ₦60,000",
+      image: "/gifts/kitchen.jpg",
+    },
+    {
+      id: "linens",
+      title: "Bedding & linens",
+      note: "Soft sheets, towels and throws for our first home together.",
+      price: "From ₦45,000",
+      image: "/gifts/linens.jpg",
+    },
+    {
+      id: "appliances",
+      title: "Home appliances",
+      note: "A stand mixer, kettle or air fryer to make life in the kitchen easier.",
+      price: "From ₦120,000",
+      image: "/gifts/appliances.jpg",
+    },
+    {
+      id: "honeymoon",
+      title: "Honeymoon fund",
+      note: "Help us make memories on our first trip as husband and wife.",
+      price: "Any amount",
+      image: "/gifts/honeymoon.jpg",
+    },
+  ] as GiftItem[],
+
+  cashTitle: "Prefer to send a cash gift?",
+  cashNote: "A bank transfer is just as loved. Use the account details here, and add your name as the reference so we can thank you properly.",
   bank: {
     bankName: "Polaris Bank",
     accountName: "Gbenga Mayowa",
     accountNumber: "3032179657",
   },
+
+  /** Optional: a full registry page (Amazon, Wishlst, etc.). Adds a button when set. */
   registryUrl: "" as string,
-  registryLabel: "View our registry",
+  registryLabel: "View our full registry",
 };
 
 /** TODO: update answers to match your plans. */
@@ -188,14 +242,28 @@ export const faqs = [
     a: "Not at all. It's a lovely way to celebrate together in our colours, but you're welcome either way. See the Aso Ebi section for sets and how to order.",
   },
   {
+    q: "How do I give a gift?",
+    a: "Choose from our gift ideas or send a cash gift by bank transfer. Both are in the Gifting section. Gifts are never expected, only appreciated.",
+  },
+  {
     q: "Can I take photos during the ceremony?",
     a: "We'd love for you to be present with us. A professional team will capture the day, and we'll share a guest gallery afterwards.",
   },
   {
     q: "I can't make it — can I still send love?",
-    a: "Of course, and thank you for letting us know. Just choose \"Regretfully decline\" in the RSVP section — no form needed. You'll be missed.",
+    a: "Of course, and thank you for letting us know. Just choose \"Regretfully decline\" in the RSVP section, no form needed. You're welcome to leave us a wish in the Wishes section too. We'll read every one.",
   },
 ];
+
+/**
+ * Well wishes shown on the page. Guests submit wishes through the form; you read
+ * them (wherever VITE_FORM_ENDPOINT sends them) and paste the ones you want to show here.
+ * The wall stays hidden until this list has at least one entry.
+ *
+ * Example:
+ *   { name: "Aunty Bisi", message: "May your home be full of laughter and love." },
+ */
+export const wishes: { name: string; message: string }[] = [];
 
 export const contact = {
   /** Optional WhatsApp number in international format, no plus: e.g. "2348012345678" */

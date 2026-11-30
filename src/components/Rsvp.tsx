@@ -55,9 +55,7 @@ export default function Rsvp() {
               <span className="notice__mark">✓</span>
               <h3>We can't wait to celebrate with you!</h3>
               <p>Your RSVP has been received. More details will follow soon.</p>
-              {import.meta.env.DEV && !import.meta.env.VITE_FORM_ENDPOINT && (
-                <p className="muted small">Dev mode: saved to this browser only. Set VITE_FORM_ENDPOINT to collect real responses.</p>
-              )}
+             
             </div>
           ) : (
             <>
@@ -92,9 +90,14 @@ export default function Rsvp() {
                   <p>
                     You'll be missed, and we're grateful for your love. There's nothing more you need to do.
                   </p>
-                  <button type="button" className="link" onClick={() => setChoice("yes")}>
-                    Changed your mind? Accept instead
-                  </button>
+                  <div className="notice__links">
+                    <a className="link" href="#wishes">
+                      Leave us a wish
+                    </a>
+                    <button type="button" className="link" onClick={() => setChoice("yes")}>
+                      Changed your mind? Accept instead
+                    </button>
+                  </div>
                 </div>
               )}
 

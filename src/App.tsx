@@ -8,6 +8,7 @@ import Schedule from "./components/Schedule";
 import Rsvp from "./components/Rsvp";
 import AsoEbi from "./components/AsoEbi";
 import Gifting from "./components/Gifting";
+import Wishes from "./components/Wishes";
 import Faq from "./components/Faq";
 import Footer from "./components/Footer";
 
@@ -45,6 +46,7 @@ export default function App() {
         <Rsvp />
         <AsoEbi />
         <Gifting />
+        <Wishes />
         <Faq />
       </main>
       <Footer />

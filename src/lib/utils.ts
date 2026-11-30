@@ -43,7 +43,7 @@ export function downloadICS(event: WeddingEvent) {
  *   the data is POSTed there as JSON.
  * - Otherwise it's kept in localStorage so you can test the flow before wiring a backend.
  */
-export async function submitForm(kind: "rsvp", data: Record<string, unknown>) {
+export async function submitForm(kind: "rsvp" | "wish", data: Record<string, unknown>) {
   const endpoint = import.meta.env.VITE_FORM_ENDPOINT as string | undefined;
   const payload = { kind, submittedAt: new Date().toISOString(), ...data };
 
