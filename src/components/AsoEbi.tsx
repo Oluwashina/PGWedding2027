@@ -34,7 +34,7 @@ export default function AsoEbi() {
                   <p className="wear__audience">{item.audience}</p>
                   <h3>{item.title}</h3>
                   <p className="wear__note">{item.note}</p>
-                  <p className="wear__price">{item.price}</p>
+                  {item.price && <p className="wear__price">{item.price}</p>}
                   {href ? (
                     <a className="btn btn--solid btn--small" href={href} target="_blank" rel="noreferrer">
                       {partyWear.orderLabel}

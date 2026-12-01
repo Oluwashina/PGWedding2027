@@ -150,7 +150,8 @@ export type PartyWearItem = {
   title: string;
   audience: string;
   note: string;
-  price: string;
+  /** Leave empty until price is confirmed — hidden on the site when omitted. */
+  price?: string;
   accent: string;
   orderUrl?: string;
 };
@@ -168,7 +169,6 @@ export const partyWear = {
       title: "Gele",
       audience: "Ladies",
       note: "Styled in our peach and cream palette for the day.",
-      price: "₦10,000",
       accent: "#F2B59B",
     },
     {
@@ -176,7 +176,6 @@ export const partyWear = {
       title: "Cap",
       audience: "Gentlemen",
       note: "Matching cap in our colours for the celebration.",
-      price: "₦5,000",
       accent: "#F6EBD9",
     },
   ] as PartyWearItem[],
