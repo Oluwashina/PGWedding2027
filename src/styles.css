@@ -676,6 +676,9 @@ p {
   color: var(--ink-soft);
   max-width: 38ch;
 }
+.story__text + .story__text {
+  margin-top: 10px;
+}
 @media (min-width: 860px) {
   .story {
     grid-template-columns: repeat(3, 1fr);

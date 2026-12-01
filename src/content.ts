@@ -45,7 +45,7 @@ export const gallery: Photo[] = [
   p("p07-smile-down.jpg", "Pelumi smiling down as Gbenga nuzzles her"),
   p("p12-dance.jpg", "Pelumi and Gbenga dancing"),
   p("p09-stool-a.jpg", "Gbenga on a stool with Pelumi leaning on his shoulder"),
-  p("p03-cape.jpg", "Pelumi in a champagne cape gown beside Gbenga"),
+  p("p21-studio-grey.jpg", "Pelumi in a tan dress with bell sleeves and Gbenga in a pinstripe suit, studio portrait"),
   p("p08-almost-kiss.jpg", "Pelumi leaning in for a kiss"),
   p("p14-eyes-closed-a.jpg", "Pelumi and Gbenga with eyes closed, cheek to cheek"),
   p("p16-glasses.jpg", "Gbenga in glasses with Pelumi's arm over his shoulder"),
@@ -61,24 +61,34 @@ export const gallery: Photo[] = [
   p("p20-eyes-closed-b.jpg", "A quiet moment, eyes closed"),
 ];
 
-/** TODO: replace placeholder text with your real story. */
+/** Our story — three chapters. Use blank lines in `text` for separate paragraphs. */
 export const story = [
   {
     label: "Chapter one",
     title: "Hello",
-    text: "Your story begins here. Tell your guests how it all started — the first hello, the first laugh, the moment it quietly became something more.",
-    photo: p("p07-smile-down.jpg", "Pelumi smiling down as Gbenga leans close"),
+    text: `April 16, 2023 — the day our story began.
+
+Who would have thought that an ordinary trip to an Aboki shop would become the beginning of something so beautiful?
+
+Gbenga was simply driving by when he spotted Pelumi, parked his car and confidently walked up to her. His mission? To get her contact. 😂
+
+After a little persuasion, she eventually gave in, and just like that, a conversation began.`,
+    photo: p("p01-laugh.jpg", "Pelumi laughing as Gbenga holds her close"),
   },
   {
     label: "Chapter two",
     title: "Us",
-    text: "Share the in-between: the inside jokes, the road trips, the little rituals only the two of you understand. This is the part guests love reading most.",
-    photo: p("p03-cape.jpg", "Pelumi in a champagne cape gown beside Gbenga"),
+    text: `What followed was months of phone calls, laughter, friendship and getting to know each other.
+
+Somewhere along the way, Pelumi became his unofficial relationship therapist — and as she would later discover, her client was actually husband material. 😉`,
+    photo: p("p07-smile-down.jpg", "Pelumi smiling down as Gbenga leans close"),
   },
   {
     label: "Chapter three",
     title: "Always",
-    text: "And then, the question — and the yes. Tell the proposal story here, and what you're most excited about as you step into forever together.",
+    text: `From strangers to friends, from relationship therapist and client to something much deeper — what started as a random encounter became a love story neither of them could have predicted.
+
+And the rest? HISTORY. ❤️`,
     photo: p("p12-dance.jpg", "Pelumi and Gbenga dancing"),
   },
 ];

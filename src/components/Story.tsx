@@ -21,7 +21,11 @@ export default function Story() {
                 <span>0{idx + 1}</span> {s.label}
               </p>
               <h3>{s.title}</h3>
-              <p className="story__text">{s.text}</p>
+              {s.text.split("\n\n").map((para, i) => (
+                <p key={i} className="story__text">
+                  {para}
+                </p>
+              ))}
             </article>
           ))}
         </div>
