@@ -161,6 +161,8 @@ export const partyWear = {
   lead: "We're not doing full aso ebi — just optional gele for ladies and matching cap for gentlemen in peach and cream. Wear them if you like; your presence matters most.",
   orderNote: "Order via WhatsApp with your name and quantity. Payment and pickup details will be shared with you.",
   deadline: "Order deadline to be announced",
+  /** WhatsApp for gele & cap orders only (no + or spaces): +234 902 012 5258 */
+  orderWhatsapp: "2349020125258",
   orderUrl: "" as string,
   orderLabel: "Order",
   items: [

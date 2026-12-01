@@ -3,11 +3,12 @@ import { contact, partyWear } from "../content";
 function orderLink(item: (typeof partyWear.items)[0]) {
   if (item.orderUrl) return item.orderUrl;
   if (partyWear.orderUrl) return partyWear.orderUrl;
-  if (!contact.whatsapp) return "";
+  const wa = partyWear.orderWhatsapp || contact.whatsapp;
+  if (!wa) return "";
   const text = encodeURIComponent(
     `Hi Pelumi & Gbenga — I'd like to order: ${item.title} (${item.audience}).\n\nName:\nQuantity:\n`,
   );
-  return `https://wa.me/${contact.whatsapp}?text=${text}`;
+  return `https://wa.me/${wa}?text=${text}`;
 }
 
 export default function AsoEbi() {
