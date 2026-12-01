@@ -13,6 +13,10 @@ export const wedding = {
   groom: "Gbenga",
   tagline: "We're getting married",
 
+  /** Shown in link previews (WhatsApp, iMessage, etc.) */
+  shareTitle: "#PG2027",
+  shareDescription: "Pelumi & Gbenga",
+
   /** Main wedding date/time (ISO, Lagos time). Drives the countdown. */
   dateISO: "2027-01-30T12:00:00+01:00" as string | null,
   dateLabel: "30 January 2027",
@@ -20,6 +24,12 @@ export const wedding = {
   /** Short invitation line shown right under the hero. */
   invitation:
     "Together with our families, we joyfully invite you to celebrate the beginning of our forever.",
+};
+
+export const branding = {
+  logoSrc: "/logo.png",
+  logoAlt: "Pelumi & Gbenga — #PG2027",
+  ogImage: "/og-share.png",
 };
 
 export type Photo = { src: string; alt: string };

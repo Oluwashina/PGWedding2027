@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { wedding } from "../content";
+import Logo from "./Logo";
 
 const links = [
   { id: "story", label: "Our Story" },
@@ -48,7 +49,7 @@ export default function Nav() {
     <header className={`nav ${scrolled ? "nav--solid" : ""} ${open ? "nav--open" : ""}`}>
       <div className="nav__inner">
         <a href="#top" className="nav__logo" onClick={() => setOpen(false)} aria-label="Back to top">
-          P<span>&amp;</span>G
+          <Logo variant="nav" />
         </a>
 
         <nav className="nav__links" aria-label="Primary">

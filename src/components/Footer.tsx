@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { contact, wedding } from "../content";
+import Logo from "./Logo";
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
@@ -16,6 +17,7 @@ export default function Footer() {
 
   return (
     <footer className="footer">
+      <Logo variant="footer" />
       <p className="footer__names">
         {wedding.bride} <em>&amp;</em> {wedding.groom}
       </p>

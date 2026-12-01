@@ -287,14 +287,22 @@ p {
   z-index: 3;
 }
 .nav__logo {
-  font-family: var(--serif);
-  font-size: 1.7rem;
-  letter-spacing: 0.04em;
+  display: block;
+  line-height: 0;
+  flex: none;
 }
-.nav__logo span {
-  font-style: italic;
-  color: var(--accent);
-  margin: 0 1px;
+.logo--nav {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+.logo--footer {
+  height: clamp(72px, 14vw, 112px);
+  width: auto;
+  display: block;
+  margin-bottom: 6px;
+  filter: brightness(0) invert(1);
+  opacity: 0.94;
 }
 .nav__links {
   display: none;
