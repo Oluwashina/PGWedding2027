@@ -31,3 +31,17 @@ PG2027 — Wishes & RSVP via Google Sheets
    Tick approved on rows you want public on the site.
 
 Optional: add pinned wishes in src/content.ts → wishesFeed.pinned (always shown at top).
+
+VERCEL (production)
+-------------------
+Local dev uses Vite's /api/forms proxy; production uses api/forms.mjs on Vercel.
+
+In Vercel → Project → Settings → Environment Variables, set BOTH:
+  VITE_FORM_ENDPOINT = your /exec URL   (baked into the site at build time)
+  GAS_EXEC_URL         = same /exec URL   (used by the server proxy at runtime)
+
+Redeploy after adding or changing env vars.
+
+Test production:
+  https://your-domain.vercel.app/api/forms?action=wishes&limit=5
+  → should return {"wishes":[...]} with approved rows in the sheet.

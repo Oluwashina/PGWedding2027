@@ -176,10 +176,7 @@ export const asoEbi = {
   ],
 };
 
-/**
- * Gifting = your external wishlist (e.g. Wishlst) + bank transfer.
- * TODO: paste your personal Wishlst share link in `registryUrl` (not just wishlst.co).
- */
+/** Gifting = Wishlst wishlist + bank transfer. */
 export const gifting = {
   message:
     "Your presence is the greatest gift. If you'd still like to bless us, browse our wishlist online or send a cash gift by bank transfer — whatever feels right for you.",
@@ -187,8 +184,7 @@ export const gifting = {
   registryTitle: "Our wishlist",
   registryNote:
     "We've put our gift list on Wishlst so you can see what we need, with prices and links. Tap below to open it.",
-  /** e.g. https://wishlst.co/your-list — leave empty to show “Link coming soon”. */
-  registryUrl: "" as string,
+  registryUrl: "https://wishlst.co/unjsuam",
   registryLabel: "Open our wishlist",
 
   cashTitle: "Bank transfer",

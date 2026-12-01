@@ -50,12 +50,11 @@ function gasConfigured() {
   return (import.meta.env.VITE_FORM_ENDPOINT as string | undefined)?.trim() || undefined;
 }
 
-/** URL the browser should call (dev proxy avoids CORS). */
+/** Same-origin proxy in dev (Vite) and on Vercel (`api/forms.mjs`). */
 function formEndpoint() {
   const configured = gasConfigured();
   if (!configured) return undefined;
-  if (import.meta.env.DEV) return "/api/forms";
-  return configured;
+  return "/api/forms";
 }
 
 function formUrl(pathAndQuery?: string) {
@@ -86,9 +85,7 @@ export async function submitForm(kind: "rsvp" | "wish", data: Record<string, unk
 
   if (gasConfigured()) {
     // text/plain avoids a CORS preflight on production (GAS still receives JSON in the body).
-    const headers: HeadersInit = import.meta.env.DEV
-      ? { "Content-Type": "application/json" }
-      : { "Content-Type": "text/plain;charset=utf-8" };
+    const headers: HeadersInit = { "Content-Type": "text/plain;charset=utf-8" };
 
     const res = await fetch(formEndpoint()!, {
       method: "POST",
