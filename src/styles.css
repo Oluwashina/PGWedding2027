@@ -1081,82 +1081,65 @@ p {
   place-items: center;
 }
 
-/* ───────── Aso ebi ───────── */
-.asoebi {
+/* ───────── Gele & cap ───────── */
+.wear-grid {
   display: grid;
-  gap: 56px;
-  align-items: start;
-}
-.steps {
-  list-style: none;
-  margin: 36px 0 24px;
-  padding: 0;
+  gap: clamp(16px, 2.4vw, 24px);
   border-top: 1px solid var(--line);
 }
-.steps li {
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: 8px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-}
-.steps li > span {
-  font-family: var(--serif);
-  font-style: italic;
-  color: var(--accent);
-  font-size: 1.2rem;
-}
-.steps strong {
-  font-weight: 500;
-  display: block;
-}
-.steps p {
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-}
-.sets {
-  display: grid;
-  gap: clamp(16px, 2.4vw, 28px);
-}
-@media (min-width: 560px) {
-  .sets {
+@media (min-width: 640px) {
+  .wear-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
-.set {
+.wear {
+  display: grid;
+  grid-template-columns: 6px 1fr;
   border: 1px solid var(--line);
   background: var(--paper);
+}
+.wear__accent {
+  width: 6px;
+  min-height: 100%;
+}
+.wear__body {
+  padding: 28px 28px 26px;
   display: flex;
   flex-direction: column;
-}
-.set__swatch {
-  aspect-ratio: 5 / 4;
-  background-color: var(--swatch);
-  /* subtle woven-fabric texture */
-  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 7px),
-    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 7px);
-}
-.set__body {
-  padding: 24px 24px 28px;
-  display: grid;
   gap: 6px;
-  justify-items: start;
-  align-content: start;
-  flex: 1;
 }
-.set__price {
+.wear__audience {
+  font-size: 0.66rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+.wear h3 {
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+}
+.wear__note {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  max-width: 32ch;
+  margin: 4px 0 0;
+}
+.wear__price {
   font-family: var(--serif);
-  font-size: 1.3rem;
-  margin: 8px 0 14px;
+  font-size: 1.45rem;
+  margin: 12px 0 16px;
 }
-.set__body > :last-child {
-  align-self: end;
+.wear__body .btn,
+.wear__body .chip--static {
+  margin-top: auto;
+  align-self: flex-start;
 }
-@media (min-width: 960px) {
-  .asoebi {
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: clamp(48px, 7vw, 110px);
-  }
+.wear__foot {
+  margin-top: 28px;
+  text-align: center;
+  max-width: 52ch;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ───────── Gifting ───────── */

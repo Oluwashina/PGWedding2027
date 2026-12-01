@@ -1,52 +1,57 @@
-import { asoEbi, contact } from "../content";
+import { contact, partyWear } from "../content";
+
+function orderLink(item: (typeof partyWear.items)[0]) {
+  if (item.orderUrl) return item.orderUrl;
+  if (partyWear.orderUrl) return partyWear.orderUrl;
+  if (!contact.whatsapp) return "";
+  const text = encodeURIComponent(
+    `Hi Pelumi & Gbenga — I'd like to order: ${item.title} (${item.audience}).\n\nName:\nQuantity:\n`,
+  );
+  return `https://wa.me/${contact.whatsapp}?text=${text}`;
+}
 
 export default function AsoEbi() {
-  const orderUrl = asoEbi.orderUrl || (contact.whatsapp ? `https://wa.me/${contact.whatsapp}` : "");
-
   return (
     <section className="section" id="asoebi">
-      <div className="container asoebi">
-        <div className="asoebi__intro reveal">
-          <p className="eyebrow">Aso ebi</p>
-          <h2>
-            Wear our <em>colours</em>
-          </h2>
-          <p className="section__lead">{asoEbi.lead}</p>
+      <div className="container">
+        <header className="section__head section__head--split reveal">
+          <div>
+            <p className="eyebrow">{partyWear.eyebrow}</p>
+            <h2>
+              Dress with <em>us</em>
+            </h2>
+          </div>
+          <p className="section__lead">{partyWear.lead}</p>
+        </header>
 
-          <ol className="steps">
-            {asoEbi.steps.map((s, i) => (
-              <li key={s.title}>
-                <span>0{i + 1}</span>
-                <div>
-                  <strong>{s.title}</strong>
-                  <p>{s.text}</p>
+        <div className="wear-grid reveal">
+          {partyWear.items.map((item) => {
+            const href = orderLink(item);
+            return (
+              <article className="wear" key={item.id}>
+                <div className="wear__accent" style={{ background: item.accent }} aria-hidden />
+                <div className="wear__body">
+                  <p className="wear__audience">{item.audience}</p>
+                  <h3>{item.title}</h3>
+                  <p className="wear__note">{item.note}</p>
+                  <p className="wear__price">{item.price}</p>
+                  {href ? (
+                    <a className="btn btn--solid btn--small" href={href} target="_blank" rel="noreferrer">
+                      {partyWear.orderLabel}
+                    </a>
+                  ) : (
+                    <span className="chip chip--static">Ordering opens soon</span>
+                  )}
                 </div>
-              </li>
-            ))}
-          </ol>
-
-          <p className="muted small">{asoEbi.deadline}</p>
+              </article>
+            );
+          })}
         </div>
 
-        <div className="sets">
-          {asoEbi.sets.map((set, idx) => (
-            <article className="set reveal" key={set.id} style={{ transitionDelay: `${idx * 90}ms` }}>
-              <div className="set__swatch" style={{ ["--swatch" as string]: set.colour }} aria-hidden />
-              <div className="set__body">
-                <h3>{set.title}</h3>
-                <p className="muted">{set.fabric}</p>
-                <p className="set__price">{set.price}</p>
-                {orderUrl ? (
-                  <a className="btn btn--solid btn--small" href={orderUrl} target="_blank" rel="noreferrer">
-                    {asoEbi.orderLabel}
-                  </a>
-                ) : (
-                  <span className="chip chip--static">Ordering opens soon</span>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
+        <p className="wear__foot muted small reveal">
+          {partyWear.orderNote}
+          {partyWear.deadline ? ` · ${partyWear.deadline}` : ""}
+        </p>
       </div>
     </section>
   );

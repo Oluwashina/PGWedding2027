@@ -142,38 +142,44 @@ export const palette = [
 ];
 
 /**
- * TODO: Aso ebi details.
- * - Fill in each set's fabric, price and swatch colour when confirmed.
- * - Add `orderUrl` (WhatsApp / payment link) to enable the Order buttons.
- *   If left empty, we fall back to `contact.whatsapp` below, and otherwise
- *   show "Ordering opens soon".
+ * Gele & cap (not full aso ebi). Update `price` and `orderUrl` when final.
+ * `orderUrl` on each item is optional — falls back to `orderUrl` here, then WhatsApp in `contact`.
  */
-export const asoEbi = {
-  lead: "Our colours are peach and cream. Our aso ebi is optional, but we'd be honoured to see you in it.",
+export type PartyWearItem = {
+  id: string;
+  title: string;
+  audience: string;
+  note: string;
+  price: string;
+  accent: string;
+  orderUrl?: string;
+};
+
+export const partyWear = {
+  eyebrow: "Gele & cap",
+  lead: "We're not doing full aso ebi — just optional gele for ladies and matching cap for gentlemen in peach and cream. Wear them if you like; your presence matters most.",
+  orderNote: "Order via WhatsApp with your name and quantity. Payment and pickup details will be shared with you.",
   deadline: "Order deadline to be announced",
   orderUrl: "" as string,
-  orderLabel: "Order aso ebi",
-  steps: [
-    { title: "Choose your set", text: "Pick the set that fits you from the options below." },
-    { title: "Place your order", text: "Send us your order and size so we can reserve it for you." },
-    { title: "Collect & wear", text: "Pickup or delivery details will be shared once ordering is confirmed." },
-  ],
-  sets: [
+  orderLabel: "Order",
+  items: [
     {
-      id: "ladies",
-      title: "For the ladies",
-      colour: "#F2B59B",
-      fabric: "Fabric & style details coming soon",
-      price: "Price to be announced",
+      id: "gele",
+      title: "Gele",
+      audience: "Ladies",
+      note: "Styled in our peach and cream palette for the day.",
+      price: "₦10,000",
+      accent: "#F2B59B",
     },
     {
-      id: "gents",
-      title: "For the gentlemen",
-      colour: "#F6EBD9",
-      fabric: "Fabric & style details coming soon",
-      price: "Price to be announced",
+      id: "cap",
+      title: "Cap",
+      audience: "Gentlemen",
+      note: "Matching cap in our colours for the celebration.",
+      price: "₦5,000",
+      accent: "#F6EBD9",
     },
-  ],
+  ] as PartyWearItem[],
 };
 
 /** Gifting = Wishlst wishlist + bank transfer. */
@@ -208,11 +214,11 @@ export const faqs = [
   },
   {
     q: "What should I wear?",
-    a: "Our dress code is peach and cream. You'll find our colours in the Details section, and aso ebi options further down.",
+    a: "Our dress code is peach and cream. You'll find our colours in the Details section. Optional gele and cap are listed under Gele & cap.",
   },
   {
-    q: "Is aso ebi compulsory?",
-    a: "Not at all. It's a lovely way to celebrate together in our colours, but you're welcome either way. See the Aso Ebi section for sets and how to order.",
+    q: "Do I need gele or a cap?",
+    a: "No — they're optional. If you'd like one, order gele (ladies) or cap (gentlemen) in the Gele & cap section. Full aso ebi is not required.",
   },
   {
     q: "How do I give a gift?",
@@ -241,5 +247,5 @@ export const wishesFeed = {
 
 export const contact = {
   /** Optional WhatsApp number in international format, no plus: e.g. "2348012345678" */
-  whatsapp: "",
+  whatsapp: "2348179326585",
 };

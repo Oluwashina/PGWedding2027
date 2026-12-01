@@ -7,7 +7,7 @@ const links = [
   { id: "gallery", label: "Gallery" },
   { id: "details", label: "Details" },
   { id: "rsvp", label: "RSVP" },
-  { id: "asoebi", label: "Aso Ebi" },
+  { id: "asoebi", label: "Gele & cap" },
   { id: "gifting", label: "Gifts" },
   { id: "wishes", label: "Wishes" },
   { id: "faq", label: "FAQ" },
