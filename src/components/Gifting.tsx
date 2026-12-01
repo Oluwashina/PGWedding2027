@@ -3,7 +3,7 @@ import { gifting } from "../content";
 
 export default function Gifting() {
   const [copied, setCopied] = useState(false);
-  const { bank, items } = gifting;
+  const { bank } = gifting;
 
   async function copy() {
     try {
@@ -25,53 +25,25 @@ export default function Gifting() {
               With <em>gratitude</em>
             </h2>
           </div>
-          <div>
-            <p className="section__lead">{gifting.message}</p>
-            {gifting.registryUrl && (
-              <a className="btn btn--light" href={gifting.registryUrl} target="_blank" rel="noreferrer">
-                {gifting.registryLabel}
-              </a>
-            )}
-          </div>
+          <p className="section__lead">{gifting.message}</p>
         </header>
 
-        {items.length > 0 && (
-          <div className="gifts reveal">
-            <p className="gifts__title">{gifting.itemsTitle}</p>
-            <div className="gifts__grid">
-              {items.map((g) => (
-                <article className="gift" key={g.id}>
-                  {g.image && (
-                    <div className="gift__img">
-                      <img src={g.image} alt={g.title} loading="lazy" decoding="async" />
-                    </div>
-                  )}
-                  <div className="gift__body">
-                    <h3>{g.title}</h3>
-                    <p>{g.note}</p>
-                    <div className="gift__foot">
-                      {g.price && <span className="gift__price">{g.price}</span>}
-                      {g.url && (
-                        <a className="gift__link" href={g.url} target="_blank" rel="noreferrer">
-                          View gift <span aria-hidden>↗</span>
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <div className="cash reveal">
-          <div className="cash__text">
-            <h3>{gifting.cashTitle}</h3>
-            <p>{gifting.cashNote}</p>
+        <div className="gifting__grid reveal">
+          <div className="registry">
+            <p className="bank__label">{gifting.registryTitle}</p>
+            <p className="registry__note">{gifting.registryNote}</p>
+            {gifting.registryUrl ? (
+              <a className="btn btn--light" href={gifting.registryUrl} target="_blank" rel="noreferrer">
+                {gifting.registryLabel} <span aria-hidden>↗</span>
+              </a>
+            ) : (
+              <span className="chip chip--static chip--on-dark">Wishlist link coming soon</span>
+            )}
           </div>
 
           <div className="bank">
-            <p className="bank__label">Bank transfer</p>
+            <p className="bank__label">{gifting.cashTitle}</p>
+            <p className="registry__note registry__note--tight">{gifting.cashNote}</p>
             <p className="bank__name">{bank.bankName}</p>
             <p className="bank__acct">{bank.accountName}</p>
             <div className="bank__row">

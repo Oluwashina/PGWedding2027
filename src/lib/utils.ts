@@ -43,17 +43,66 @@ export function downloadICS(event: WeddingEvent) {
  *   the data is POSTed there as JSON.
  * - Otherwise it's kept in localStorage so you can test the flow before wiring a backend.
  */
+export type PublicWish = { name: string; message: string };
+
+/** Real GAS /exec URL from .env — always keep this in VITE_FORM_ENDPOINT. */
+function gasConfigured() {
+  return (import.meta.env.VITE_FORM_ENDPOINT as string | undefined)?.trim() || undefined;
+}
+
+/** URL the browser should call (dev proxy avoids CORS). */
+function formEndpoint() {
+  const configured = gasConfigured();
+  if (!configured) return undefined;
+  if (import.meta.env.DEV) return "/api/forms";
+  return configured;
+}
+
+function formUrl(pathAndQuery?: string) {
+  const base = formEndpoint();
+  if (!base) throw new Error("No form endpoint");
+  if (base.startsWith("/")) {
+    return `${base}${pathAndQuery ?? ""}`;
+  }
+  const url = new URL(base);
+  return url.toString();
+}
+
+/** Approved wishes from Google Sheets (GET ?action=wishes). */
+export async function fetchApprovedWishes(limit: number): Promise<PublicWish[]> {
+  if (!gasConfigured()) return [];
+
+  const qs = `?action=wishes&limit=${encodeURIComponent(String(limit))}`;
+  const res = await fetch(formUrl(qs), { method: "GET" });
+  if (!res.ok) throw new Error("Failed to load wishes");
+
+  const data = (await res.json()) as { wishes?: PublicWish[] };
+  if (!Array.isArray(data.wishes)) return [];
+  return data.wishes.filter((w) => w.name?.trim() && w.message?.trim());
+}
+
 export async function submitForm(kind: "rsvp" | "wish", data: Record<string, unknown>) {
-  const endpoint = import.meta.env.VITE_FORM_ENDPOINT as string | undefined;
   const payload = { kind, submittedAt: new Date().toISOString(), ...data };
 
-  if (endpoint) {
-    const res = await fetch(endpoint, {
+  if (gasConfigured()) {
+    // text/plain avoids a CORS preflight on production (GAS still receives JSON in the body).
+    const headers: HeadersInit = import.meta.env.DEV
+      ? { "Content-Type": "application/json" }
+      : { "Content-Type": "text/plain;charset=utf-8" };
+
+    const res = await fetch(formEndpoint()!, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers,
       body: JSON.stringify(payload),
     });
-    if (!res.ok) throw new Error("Request failed");
+    const text = await res.text();
+    let body: { ok?: boolean } | null = null;
+    try {
+      body = JSON.parse(text) as { ok?: boolean };
+    } catch {
+      /* GAS sometimes returns plain text */
+    }
+    if (!res.ok || body?.ok === false) throw new Error("Request failed");
     return { stored: "remote" as const };
   }
 

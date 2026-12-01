@@ -1,19 +1,64 @@
-import { FormEvent, useState } from "react";
-import { wishes } from "../content";
-import { submitForm } from "../lib/utils";
+import { FormEvent, useEffect, useMemo, useState } from "react";
+import { wishesFeed } from "../content";
+import { fetchApprovedWishes, submitForm, type PublicWish } from "../lib/utils";
 
 type Status = "idle" | "sending" | "done" | "error";
+type FeedStatus = "idle" | "loading" | "ready" | "error";
 
 export default function Wishes() {
   const [status, setStatus] = useState<Status>("idle");
   const [count, setCount] = useState(0);
-  const hasWishes = wishes.length > 0;
+  const [feedStatus, setFeedStatus] = useState<FeedStatus>("idle");
+  const [fromSheet, setFromSheet] = useState<PublicWish[]>([]);
+
+  const endpoint = import.meta.env.VITE_FORM_ENDPOINT as string | undefined;
+
+  useEffect(() => {
+    if (!endpoint) {
+      setFeedStatus("idle");
+      return;
+    }
+
+    let cancelled = false;
+    setFeedStatus("loading");
+
+    (async () => {
+      try {
+        const rows = await fetchApprovedWishes(wishesFeed.limit);
+        if (!cancelled) {
+          setFromSheet(rows);
+          setFeedStatus("ready");
+        }
+      } catch {
+        if (!cancelled) setFeedStatus("error");
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [endpoint]);
+
+  const wall = useMemo(() => {
+    const seen = new Set<string>();
+    const out: PublicWish[] = [];
+    const add = (w: PublicWish) => {
+      const key = `${w.name}\n${w.message}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      out.push(w);
+    };
+    wishesFeed.pinned.forEach(add);
+    fromSheet.forEach(add);
+    return out;
+  }, [fromSheet]);
+
+  const hasWishes = wall.length > 0;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
 
-    // Honeypot: real guests never see or fill this field, bots usually do.
     if (fd.get("website")) {
       setStatus("done");
       return;
@@ -47,7 +92,9 @@ export default function Wishes() {
             <div className="notice wishes__done">
               <span className="notice__mark">✓</span>
               <h3>Thank you!</h3>
-              <p>Your wish has been sent. It means the world to us.</p>
+              <p>
+                Your wish has been sent. It means the world to us.
+              </p>
               <button
                 type="button"
                 className="link"
@@ -58,7 +105,9 @@ export default function Wishes() {
               >
                 Send another
               </button>
-            
+              {import.meta.env.DEV && !endpoint && (
+                <p className="muted small">Dev: wishes save to this browser only until VITE_FORM_ENDPOINT is set.</p>
+              )}
             </div>
           ) : (
             <form onSubmit={onSubmit} className="form wishes__fields">
@@ -80,7 +129,6 @@ export default function Wishes() {
                 <em className="field__count">{count} / 400</em>
               </label>
 
-              {/* honeypot */}
               <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hp" />
 
               <button className="btn btn--solid" disabled={status === "sending"}>
@@ -91,15 +139,28 @@ export default function Wishes() {
           )}
         </div>
 
+        {feedStatus === "loading" && !hasWishes && <p className="wishes__feed-status muted reveal">Loading wishes…</p>}
+
+        {feedStatus === "ready" && !hasWishes && endpoint && (
+          <p className="wishes__feed-status muted small reveal">
+            Wishes from guests appear here once they’re approved. Leave yours above — we read every one.
+          </p>
+        )}
+
         {hasWishes && (
-          <div className="wall reveal" aria-label="Wishes from our guests">
-            {wishes.map((w, i) => (
+          <div className="wall reveal in" aria-label="Wishes from our guests">
+            <p className="wall__title eyebrow">From our guests</p>
+            {wall.map((w, i) => (
               <figure className="wish" key={`${w.name}-${i}`}>
                 <blockquote>{w.message}</blockquote>
                 <figcaption>{w.name}</figcaption>
               </figure>
             ))}
           </div>
+        )}
+
+        {feedStatus === "error" && !hasWishes && wishesFeed.pinned.length === 0 && (
+          <p className="wishes__feed-status muted small reveal">Couldn't load wishes right now. Try again later.</p>
         )}
       </div>
     </section>

@@ -177,70 +177,27 @@ export const asoEbi = {
 };
 
 /**
- * Gifting = a small gift list + a cash option, so every guest is covered.
- *
- * TODO: replace the placeholder `items` with what you actually want.
- * - `image` path to a photo in /public/gifts (4:3 or square crops best). Swap in a product photo any time.
- * - `price` shown on the card, e.g. "₦85,000" or "From ₦60,000". These are PLACEHOLDER amounts.
- * - `url`   (optional) link to the exact product / store page. A "View gift" button appears when set.
- * - Remove an item to remove its card. Leave `items` empty to show only the cash option.
+ * Gifting = your external wishlist (e.g. Wishlst) + bank transfer.
+ * TODO: paste your personal Wishlst share link in `registryUrl` (not just wishlst.co).
  */
-export type GiftItem = {
-  id: string;
-  title: string;
-  note: string;
-  price?: string;
-  image?: string;
-  url?: string;
-};
-
 export const gifting = {
   message:
-    "Your presence is the greatest gift. If you'd still like to bless our next chapter, you can pick something from our list or send a cash gift. Whatever you choose, we're grateful.",
+    "Your presence is the greatest gift. If you'd still like to bless us, browse our wishlist online or send a cash gift by bank transfer — whatever feels right for you.",
 
-  itemsTitle: "Gift ideas",
-  items: [
-    {
-      id: "kitchen",
-      title: "Kitchen & dining",
-      note: "Dinnerware, glasses and cutlery for hosting the people we love.",
-      price: "From ₦60,000",
-      image: "/gifts/kitchen.jpg",
-    },
-    {
-      id: "linens",
-      title: "Bedding & linens",
-      note: "Soft sheets, towels and throws for our first home together.",
-      price: "From ₦45,000",
-      image: "/gifts/linens.jpg",
-    },
-    {
-      id: "appliances",
-      title: "Home appliances",
-      note: "A stand mixer, kettle or air fryer to make life in the kitchen easier.",
-      price: "From ₦120,000",
-      image: "/gifts/appliances.jpg",
-    },
-    {
-      id: "honeymoon",
-      title: "Honeymoon fund",
-      note: "Help us make memories on our first trip as husband and wife.",
-      price: "Any amount",
-      image: "/gifts/honeymoon.jpg",
-    },
-  ] as GiftItem[],
+  registryTitle: "Our wishlist",
+  registryNote:
+    "We've put our gift list on Wishlst so you can see what we need, with prices and links. Tap below to open it.",
+  /** e.g. https://wishlst.co/your-list — leave empty to show “Link coming soon”. */
+  registryUrl: "" as string,
+  registryLabel: "Open our wishlist",
 
-  cashTitle: "Prefer to send a cash gift?",
-  cashNote: "A bank transfer is just as loved. Use the account details here, and add your name as the reference so we can thank you properly.",
+  cashTitle: "Bank transfer",
+  cashNote: "Prefer cash? A transfer is just as loved. Use the details below and add your name as the reference so we can thank you.",
   bank: {
     bankName: "Polaris Bank",
     accountName: "Gbenga Mayowa",
     accountNumber: "3032179657",
   },
-
-  /** Optional: a full registry page (Amazon, Wishlst, etc.). Adds a button when set. */
-  registryUrl: "" as string,
-  registryLabel: "View our full registry",
 };
 
 /** TODO: update answers to match your plans. */
@@ -263,7 +220,7 @@ export const faqs = [
   },
   {
     q: "How do I give a gift?",
-    a: "Choose from our gift ideas or send a cash gift by bank transfer. Both are in the Gifting section. Gifts are never expected, only appreciated.",
+    a: "Open our Wishlst link for gift ideas, or use the bank details in the Gifting section for a cash gift. Gifts are never expected, only appreciated.",
   },
   {
     q: "Can I take photos during the ceremony?",
@@ -276,14 +233,15 @@ export const faqs = [
 ];
 
 /**
- * Well wishes shown on the page. Guests submit wishes through the form; you read
- * them (wherever VITE_FORM_ENDPOINT sends them) and paste the ones you want to show here.
- * The wall stays hidden until this list has at least one entry.
+ * Wishes wall — loaded from Google Sheets when VITE_FORM_ENDPOINT is set.
+ * Tick "approved" on rows in the Wishes tab to publish them on the site.
  *
- * Example:
- *   { name: "Aunty Bisi", message: "May your home be full of laughter and love." },
+ * `pinned` always shows at the top (optional). `limit` caps how many approved rows to fetch.
  */
-export const wishes: { name: string; message: string }[] = [];
+export const wishesFeed = {
+  limit: 12,
+  pinned: [] as { name: string; message: string }[],
+};
 
 export const contact = {
   /** Optional WhatsApp number in international format, no plus: e.g. "2348012345678" */

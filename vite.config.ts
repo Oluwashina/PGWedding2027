@@ -6,6 +6,9 @@ export default defineConfig(({ mode }) => {
   const siteUrl = (env.VITE_SITE_URL || "").replace(/\/$/, "");
   const ogImage = siteUrl ? `${siteUrl}/og-share.png` : "/og-share.png";
 
+  const gasExec = (env.VITE_FORM_ENDPOINT || "").trim().replace(/\/$/, "");
+  const gasPath = gasExec.startsWith("http") ? new URL(gasExec).pathname : "";
+
   return {
     plugins: [
       react(),
@@ -23,5 +26,21 @@ export default defineConfig(({ mode }) => {
         },
       },
     ],
+    server: gasPath
+      ? {
+          proxy: {
+            // Avoid browser CORS to script.google.com while developing locally.
+            "/api/forms": {
+              target: "https://script.google.com",
+              changeOrigin: true,
+              secure: true,
+              rewrite: (path) => {
+                const qs = path.includes("?") ? path.slice(path.indexOf("?")) : "";
+                return gasPath + qs;
+              },
+            },
+          },
+        }
+      : undefined,
   };
 });

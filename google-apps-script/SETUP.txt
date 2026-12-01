@@ -1,0 +1,33 @@
+PG2027 — Wishes & RSVP via Google Sheets
+=========================================
+
+1. Create a Google Sheet with two tabs:
+
+   Wishes (row 1):
+   submittedAt | name | message | approved
+
+   RSVPs (row 1):
+   submittedAt | name | email | phone | attending | guests | events | notes
+
+2. Extensions → Apps Script → paste Code.gs → set SPREADSHEET_ID to either:
+     - the ID only (between /d/ and /edit in the sheet URL), or
+     - the full browser URL (script extracts the ID automatically).
+
+3. Deploy → New deployment → Web app → Execute as Me → Anyone → copy /exec URL.
+
+4. Project root .env:
+   VITE_FORM_ENDPOINT=<paste /exec URL>
+
+5. Put the same /exec URL in .env as VITE_FORM_ENDPOINT and restart npm run dev.
+   Local dev proxies requests through /api/forms so you should not see CORS errors.
+
+6. If production still shows CORS, redeploy the web app as "Anyone" and keep POST as text/plain
+   (already handled in the site code).
+
+7. Test in browser:
+   <YOUR_URL>?action=wishes&limit=5
+
+8. When a guest submits a wish, a new row appears with approved = FALSE.
+   Tick approved on rows you want public on the site.
+
+Optional: add pinned wishes in src/content.ts → wishesFeed.pinned (always shown at top).
