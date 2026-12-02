@@ -250,6 +250,70 @@ p {
 }
 
 /* ───────── Site music (floating) ───────── */
+html.music-enter-open,
+html.music-enter-open body {
+  overflow: hidden;
+}
+.music-enter {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  margin: 0;
+  padding: var(--pad);
+  border: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: music-enter-in 0.7s var(--ease) both;
+}
+@keyframes music-enter-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.music-enter__eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.music-enter__names {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 7vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+.music-enter__names em {
+  font-style: italic;
+  color: var(--accent);
+}
+.music-enter__hint {
+  margin: 16px 0 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.music-enter__track {
+  margin: 8px 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-style: italic;
+}
+
 .music-fab {
   position: fixed;
   right: max(var(--pad), env(safe-area-inset-right));

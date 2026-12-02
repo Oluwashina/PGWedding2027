@@ -281,6 +281,12 @@ export const siteMusic = {
   /** 0–1 */
   volume: 0.42,
   loop: true,
+  /**
+   * One-tap enter screen on each page load — music starts on that tap (required by browsers).
+   * Set false to skip the screen and rely on the music button / first click on the page.
+   */
+  enterPrompt: false,
+  enterHint: "Tap anywhere to enter",
 };
 
 export const contact = {
