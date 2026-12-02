@@ -5,12 +5,14 @@ import Intro from "./components/Intro";
 import Story from "./components/Story";
 import Gallery from "./components/Gallery";
 import Schedule from "./components/Schedule";
+import LiveStream from "./components/LiveStream";
 import Rsvp from "./components/Rsvp";
 import AsoEbi from "./components/AsoEbi";
 import Gifting from "./components/Gifting";
 import Wishes from "./components/Wishes";
 import Faq from "./components/Faq";
 import Footer from "./components/Footer";
+import SiteMusic from "./components/SiteMusic";
 
 export default function App() {
   // Fade/slide elements in as they scroll into view (including content loaded after mount).
@@ -65,6 +67,7 @@ export default function App() {
         <Story />
         <Gallery />
         <Schedule />
+        <LiveStream />
         <Rsvp />
         <AsoEbi />
         <Gifting />
@@ -72,6 +75,7 @@ export default function App() {
         <Faq />
       </main>
       <Footer />
+      <SiteMusic />
     </>
   );
 }

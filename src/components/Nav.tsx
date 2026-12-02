@@ -6,6 +6,7 @@ const links = [
   { id: "story", label: "Our Story" },
   { id: "gallery", label: "Gallery" },
   { id: "details", label: "Details" },
+  { id: "live", label: "Live stream" },
   { id: "rsvp", label: "RSVP" },
   { id: "asoebi", label: "Gele & cap" },
   { id: "gifting", label: "Gifts" },

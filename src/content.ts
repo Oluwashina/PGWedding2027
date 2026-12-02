@@ -135,6 +135,25 @@ export const events: WeddingEvent[] = [
   },
 ];
 
+/**
+ * Live stream on the day. Paste the YouTube watch or youtu.be link in `youtubeUrl` when ready.
+ * Leave empty to show “link coming soon”.
+ */
+export const liveStream = {
+  eyebrow: "Live stream",
+  lead: "Can't be with us in person? You can still celebrate with us live on YouTube on the day.",
+  cardKicker: "Remote guests welcome",
+  cardTitle: "Stream the ceremony",
+  /** Paste watch / youtu.be / youtube.com/live link here when you have it. Leave "" until then. */
+  youtubeUrl: "" as string,
+  buttonLabel: "Watch on YouTube",
+  statusLabel: "Link coming soon",
+  /** Shown under the URL once `youtubeUrl` is set. Leave "" to hide. */
+  readyNote: "Press play below to watch with us.",
+  placeholder:
+    "We're setting up the YouTube live stream. The watch link will appear here before the wedding — bookmark this page and check back.",
+};
+
 /** Colours of the day. */
 export const palette = [
   { name: "Peach", hex: "#F2B59B" },
@@ -226,6 +245,10 @@ export const faqs = [
     a: "Open our Wishlst link for gift ideas, or use the bank details in the Gifting section for a cash gift. Gifts are never expected, only appreciated.",
   },
   {
+    q: "Can I watch the wedding online?",
+    a: "Yes. We'll stream on YouTube on the day. See the Live stream section for the link when it's live.",
+  },
+  {
     q: "Can I take photos during the ceremony?",
     a: "We'd love for you to be present with us. A professional team will capture the day, and we'll share a guest gallery afterwards.",
   },
@@ -244,6 +267,20 @@ export const faqs = [
 export const wishesFeed = {
   limit: 12,
   pinned: [] as { name: string; message: string }[],
+};
+
+/**
+ * Site music. Add your audio file at `public/audio/why-i-love-you.mp3` (or change `src`).
+ * Use only a file you have rights to host on the wedding site.
+ */
+export const siteMusic = {
+  enabled: true,
+  src: "/audio/why-i-love-you.mp3",
+  title: "Why I Love You",
+  artist: "Major",
+  /** 0–1 */
+  volume: 0.42,
+  loop: true,
 };
 
 export const contact = {
